@@ -1,0 +1,38 @@
+[
+    {
+        "id": "europa_simple",
+        "name": {
+            "es": "Europa Simplificada (Primaria)",
+            "en": "Simplified Europe (Primary School)"
+        },
+        "capitals": [
+            "Madrid",
+            "París",
+            "Berlín",
+            "Roma",
+            "Londres",
+            "Lisboa",
+            "Ámsterdam",
+            "Bruselas",
+            "Berna",
+            "Estocolmo",
+            "Oslo",
+            "Copenhague",
+            "Helsinki",
+            "Reikiavik",
+            "Varsovia",
+            "Moscú",
+            "Bucarest",
+            "Belgrado",
+            "Praga",
+            "Budapest",
+            "Atenas",
+            "Ankara",
+            "Dublín",
+            "Viena"
+        ],
+        "studyTime": 180,
+        "answerTime": 15,
+        "questionsCount": "all"
+    }
+]

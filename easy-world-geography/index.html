@@ -1,0 +1,174 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ríos y Cordilleras del Mundo - Explora Geografía</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="index.css" class="rel">
+</head>
+<body>
+    <!-- aprendoeasy.com -->
+    <div class="globe-container">
+        <div class="globe"></div>
+    </div>
+
+    <div class="language-selector">
+        <button class="lang-btn active" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 id="app-title">Ríos y Cordilleras del Mundo</h1>
+            <p class="subtitle" id="app-subtitle">Explora la geografía física del planeta</p>
+        </header>
+
+        <div class="type-selector">
+            <button class="type-btn active" data-type="rivers">Ríos</button>
+            <button class="type-btn" data-type="mountains">Cordilleras</button>
+        </div>
+
+        <main class="main-content">
+            <section class="setup-section" id="setup-section">
+                <div class="section-card">
+                    <h2 class="section-title" id="region-title">Selecciona por Regiones</h2>
+                    <div class="regions-grid" id="regions-grid">
+                    </div>
+                    <div class="countries-grid" id="countries-grid">
+                        <!-- Countries will be populated here -->
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2 class="section-title" id="manual-title">Selección Manual</h2>
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="search-input" placeholder="Buscar ríos o cordilleras...">
+                    </div>
+                    <div class="items-list" id="items-list">
+                        <!-- Items will be populated here -->
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2 class="section-title" id="config-title">Configuración</h2>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label class="config-label" id="study-time-label">Tiempo de estudio</label>
+                            <select class="config-select" id="study-time">
+                                <option value="60">1 minuto</option>
+                                <option value="120" selected>2 minutos</option>
+                                <option value="180">3 minutos</option>
+                                <option value="300">5 minutos</option>
+                            </select>
+                        </div>
+                        <div class="config-item">
+                            <label class="config-label" id="answer-time-label">Tiempo por respuesta</label>
+                            <select class="config-select" id="answer-time">
+                                <option value="5">5 segundos</option>
+                                <option value="10" selected>10 segundos</option>
+                                <option value="15">15 segundos</option>
+                                <option value="20">20 segundos</option>
+                            </select>
+                        </div>
+                        <div class="config-item">
+                            <label class="config-label" id="questions-label">Número de preguntas</label>
+                            <select class="config-select" id="questions-count">
+                                <option value="10">10 preguntas</option>
+                                <option value="20">20 preguntas</option>
+                                <option value="40">40 preguntas</option>
+                                <option value="60">60 preguntas</option>
+                                <option value="all" selected>Todas</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="start-btn" id="start-btn">Comenzar Aprendizaje</button>
+            </section>
+
+            <section class="learning-phase" id="learning-phase">
+                <h2 id="learning-title">Tiempo de Estudio</h2>
+                <div class="timer-display" id="study-timer">02:00</div>
+                <p id="learning-instruction">Memoriza los siguientes elementos:</p>
+                <div class="items-display" id="items-display">
+                    <!-- Items will be displayed here -->
+                </div>
+                <button class="view-map-btn" onclick="showAllOnMap()" style="max-width: 300px; margin: 20px auto;">
+                    Ver todos en el Mapa
+                </button>
+            </section>
+
+            <section class="quiz-phase" id="quiz-phase">
+                <div class="score-display">
+                    <div class="score-item">
+                        <div class="score-label" id="score-label">Puntuación</div>
+                        <div class="score-value" id="score-value">0</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label" id="question-counter-label">Pregunta</div>
+                        <div class="score-value" id="question-counter">1/10</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label" id="correct-label">Correctas</div>
+                        <div class="score-value" id="correct-count">0</div>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-timer" id="question-timer">10</div>
+                    <div class="question-text" id="question-text">
+                        ¿Por dónde pasa el río Tajo?
+                    </div>
+                    <div class="options-grid" id="options-grid">
+                        <!-- Options will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-phase" id="results-phase">
+                <h2 class="results-title" id="results-title">¡Juego Terminado!</h2>
+                <div class="final-score" id="final-score">850</div>
+                <p id="results-message">¡Excelente trabajo!</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-questions">10</div>
+                        <div class="stat-label" id="total-questions-label">Preguntas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="correct-answers">8</div>
+                        <div class="stat-label" id="correct-answers-label">Correctas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="accuracy">80%</div>
+                        <div class="stat-label" id="accuracy-label">Precisión</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avg-time">7.5s</div>
+                        <div class="stat-label" id="avg-time-label">Tiempo promedio</div>
+                    </div>
+                </div>
+
+                <button class="restart-btn" id="restart-btn">Jugar de Nuevo</button>
+            </section>
+        </main>
+    </div>
+
+    <div class="map-modal" id="map-modal">
+        <div class="map-container">
+            <div class="map-header">
+                <div class="map-title" id="map-title">Mapa de Ríos y Cordilleras</div>
+                <div class="map-controls">
+                    <button class="view-all-map" onclick="showAllOnMap()">Ver Todos</button>
+                    <button class="close-map" id="close-map">Cerrar</button>
+                </div>
+            </div>
+            <div class="map-content">
+                <div id="world-map"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="data.js"></script>
+    <script src="index.js" async></script>
+</body>
