@@ -135,5 +135,125 @@
         "studyTime": 300,
         "answerTime": 20,
         "questionsCount": "all"
+    },
+    {
+        "id": "rios_oceania",
+        "name": {
+            "es": "Ríos de Oceanía",
+            "en": "Rivers of Oceania"
+        },
+        "type": "rivers",
+        "items": [
+            "Murray-Darling",
+            "Murray",
+            "Waikato",
+            "Clutha",
+            "Fly",
+            "Sepik"
+        ],
+        "studyTime": 120,
+        "answerTime": 15,
+        "questionsCount": "all"
+    },
+    {
+        "id": "rios_oriente_medio",
+        "name": {
+            "es": "Ríos del Oriente Medio",
+            "en": "Middle East Rivers"
+        },
+        "type": "rivers",
+        "items": [
+            "Tigris",
+            "Éufrates",
+            "Jordan"
+        ],
+        "studyTime": 60,
+        "answerTime": 10,
+        "questionsCount": "all"
+    },
+    {
+        "id": "cordilleras_oceania",
+        "name": {
+            "es": "Cordilleras de Oceanía",
+            "en": "Mountain Ranges of Oceania"
+        },
+        "type": "mountains",
+        "items": [
+            "Montañas de Australia",
+            "Mount Kosciuszko",
+            "Montañas Snowy",
+            "Alpes Australianos",
+            "Montañas de Nueva Zelanda",
+            "Aoraki/Mount Cook",
+            "Montañas Southern Alps",
+            "Cordillera Central",
+            "Monte Wilhelm",
+            "Monte Giluwe"
+        ],
+        "studyTime": 120,
+        "answerTime": 15,
+        "questionsCount": "all"
+    },
+    {
+        "id": "cordilleras_oriente_medio",
+        "name": {
+            "es": "Cordilleras del Oriente Medio",
+            "en": "Mountain Ranges of Middle East"
+        },
+        "type": "mountains",
+        "items": [
+            "Montes Zagros",
+            "Montes Alborz",
+            "Monte Damavand",
+            "Monte Ararat",
+            "Montes Tauro",
+            "Montes del Levante",
+            "Monte Hermón",
+            "Cordillera del Cáucaso Sur",
+            "Monte Sinai"
+        ],
+        "studyTime": 120,
+        "answerTime": 15,
+        "questionsCount": "all"
+    },
+    {
+        "id": "rios_centroamerica",
+        "name": {
+            "es": "Ríos de América Central",
+            "en": "Rivers of Central America"
+        },
+        "type": "rivers",
+        "items": [
+            "Usumacinta",
+            "Motagua",
+            "Coco",
+            "San Juan",
+            "Chagres",
+            "Belice",
+            "Lempa"
+        ],
+        "studyTime": 90,
+        "answerTime": 12,
+        "questionsCount": "all"
+    },
+    {
+        "id": "cordilleras_centroamerica",
+        "name": {
+            "es": "Cordilleras de América Central",
+            "en": "Mountain Ranges of Central America"
+        },
+        "type": "mountains",
+        "items": [
+            "Sierra Madre de Chiapas",
+            "Volcán Tajumulco",
+            "Volcán de Fuego",
+            "Cerro Celaque",
+            "Cordillera Central",
+            "Pico Duarte",
+            "Cerro La Selle"
+        ],
+        "studyTime": 120,
+        "answerTime": 15,
+        "questionsCount": "all"
     }
 ]

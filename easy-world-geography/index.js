@@ -542,6 +542,7 @@
             
             // Hide setup, show learning phase
             document.getElementById('setup-section').style.display = 'none';
+            document.getElementById('presets-section').style.display = 'none';
             document.getElementById('learning-phase').style.display = 'block';
             
             // Start learning timer
@@ -947,6 +948,7 @@
             document.getElementById('quiz-phase').style.display = 'none';
             document.getElementById('learning-phase').style.display = 'none';
             document.getElementById('setup-section').style.display = 'grid';
+            document.getElementById('presets-section').style.display = 'block';
             
             // Clear selections
             gameState.selectedItems = [];

@@ -95,6 +95,16 @@
             animation: fadeInDown 0.8s ease;
         }
 
+        .logo-container {
+            position: absolute;
+            left: 30px;
+            top: 25px;
+            img {
+                width: 198px;
+                height: 69px;
+            }
+        }
+
         h1 {
             font-size: 3rem;
             font-weight: 700;
@@ -848,11 +858,21 @@
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             h1 {
                 font-size: 2rem;
             }
-
+            .logo-container {
+                top: 10px;
+                left: 15px;
+                img {
+                    width: 158px;
+                    height: 55px;
+                }
+            }
+            header.main-header {
+                margin-top: 60px;
+            }
             .main-content {
                 padding: 20px;
             }
