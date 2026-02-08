@@ -529,6 +529,10 @@
                     closeMap();
                 }
             });
+            
+            // View all on map buttons
+            document.getElementById('view-map-btn').addEventListener('click', showAllOnMap);
+            document.getElementById('view-all-map').addEventListener('click', showAllOnMap);
         }
 
         function startGame() {

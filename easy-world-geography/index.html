@@ -2,7 +2,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ríos y Cordilleras del Mundo - Explora Geografía</title>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none';">
     <meta name="robots" content="index, follow">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="index.css" class="rel">
@@ -19,7 +18,7 @@
     </div>
     <div class="logo-container">
         <a href="https://aprendoeasy.com" target="_blank" aria-label="Ir a aprendoeasy.com" rel="noopener noreferrer">
-            <img src="https://res.cloudinary.com/miweb10/image/upload/v1770563381/logo-inv_ted8o7.webp" alt="Logo">
+            <img src="https://aprendoeasy.com/wp-content/uploads/2025/04/logo-inv.svg" loading="lazy" alt="Logo">
         </a>
     </div>
     <div class="container">
@@ -105,7 +104,7 @@
                 <div class="items-display" id="items-display">
                     <!-- Items will be displayed here -->
                 </div>
-                <button class="view-map-btn" onclick="showAllOnMap()" style="max-width: 300px; margin: 20px auto;">
+                <button class="view-map-btn" id="view-map-btn" style="max-width: 300px; margin: 20px auto;">
                     Ver todos en el Mapa
                 </button>
             </section>
@@ -171,7 +170,7 @@
             <div class="map-header">
                 <div class="map-title" id="map-title">Mapa de Ríos y Cordilleras</div>
                 <div class="map-controls">
-                    <button class="view-all-map" onclick="showAllOnMap()">Ver Todos</button>
+                    <button class="view-all-map" id="view-all-map">Ver Todos</button>
                     <button class="close-map" id="close-map">Cerrar</button>
                 </div>
             </div>
@@ -180,6 +179,14 @@
             </div>
         </div>
     </div>
+    <footer id="footer" className='flex items-center justify-between'>
+        <a className="logo-container" href="https://aprendoeasy.com">
+          <img id="logo" src="https://aprendoeasy.com/wp-content/uploads/2025/04/logo-inv.svg" alt="Aprendo Easy" width="auto" height="auto" data-retina="https://aprendoeasy.com/wp-content/uploads/2025/04/logo-inv.svg" data-sticky="https://aprendoeasy.com/wp-content/uploads/2025/04/logo-color.svg" />
+        </a>
+        <div className="text-white/70">
+          Developed in 2025 by <a href="https://brainit.es" title="Brainit Agency">Brain IT</a>
+        </div>
+    </footer>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="data.js"></script>
     <script src="index.js" async></script>

@@ -857,6 +857,29 @@
             background: var(--primary-dark);
         }
 
+        #footer {
+            width: 95vw;
+            margin: 40px auto 0 auto;
+            border-top: 2px solid #96999e;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            #logo {
+                display: block;
+                width: 175px;
+                height: 46.03px;
+            }
+            .isotipe {
+                fill: url(#blue);
+            }
+
+            .letters {
+                fill: #1d1d1d;
+            }
+        }
+        
+
         /* Responsive */
         @media (max-width: 1024px) {
             h1 {
