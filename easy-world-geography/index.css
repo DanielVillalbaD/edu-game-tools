@@ -193,6 +193,73 @@
             transition: all 0.3s ease;
         }
 
+        /* Presets Section */
+        .presets-section {
+            margin-bottom: 30px;
+        }
+
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .preset-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preset-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .preset-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .preset-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .preset-type {
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        .preset-count {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+
+        .load-preset-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-preset-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
         .section-card:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow);

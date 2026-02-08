@@ -58,7 +58,14 @@
                 'incorrect': 'Incorrecto',
                 'km': 'km',
                 'm': 'm',
-                'm³/s': 'm³/s'
+                'm³/s': 'm³/s',
+                'presets-title': 'Presets',
+                'presets-subtitle': 'Selecciona un preset para comenzar rápidamente',
+                'load-preset': 'Cargar',
+                'items-count': 'elementos',
+                'preset-rivers': 'Ríos',
+                'preset-mountains': 'Cordilleras',
+                'preset-mixed': 'Mixto'
             },
             en: {
                 'app-title': 'World Rivers and Mountains',
@@ -99,7 +106,14 @@
                 'incorrect': 'Incorrect',
                 'km': 'km',
                 'm': 'm',
-                'm³/s': 'm³/s'
+                'm³/s': 'm³/s',
+                'presets-title': 'Presets',
+                'presets-subtitle': 'Select a preset to start quickly',
+                'load-preset': 'Load',
+                'items-count': 'items',
+                'preset-rivers': 'Rivers',
+                'preset-mountains': 'Mountains',
+                'preset-mixed': 'Mixed'
             }
         };
 
@@ -123,7 +137,8 @@
             questionTimer: null,
             questions: [],
             map: null,
-            markers: []
+            markers: [],
+            presets: []
         };
 
         // Initialize App
@@ -138,6 +153,7 @@
             populateItemsList();
             setupEventListeners();
             updateTranslations();
+            loadPresets();
         }
 
         function setupLanguageSelector() {
@@ -367,6 +383,107 @@
                 gameState.selectedItems.push(index);
                 item.classList.add('selected');
             }
+        }
+
+        // Presets Functions
+        async function loadPresets() {
+            try {
+                const response = await fetch('presets.json');
+                const data = await response.json();
+                gameState.presets = data || [];
+                populatePresets();
+            } catch (error) {
+                console.error('Error loading presets:', error);
+                gameState.presets = [];
+            }
+        }
+
+        function populatePresets() {
+            const presetsGrid = document.getElementById('presets-grid');
+            if (!presetsGrid) return;
+            
+            presetsGrid.innerHTML = '';
+            
+            if (gameState.presets.length === 0) {
+                presetsGrid.innerHTML = `<p style="color: var(--text-tertiary); text-align: center;">No hay presets disponibles</p>`;
+                return;
+            }
+            
+            gameState.presets.forEach(preset => {
+                const presetName = gameState.currentLang === 'es' ? preset.name.es : preset.name.en;
+                const item = document.createElement('div');
+                item.className = 'preset-card';
+                
+                const typeLabel = preset.type === 'rivers' 
+                    ? translations[gameState.currentLang]['preset-rivers']
+                    : preset.type === 'mountains' 
+                        ? translations[gameState.currentLang]['preset-mountains']
+                        : translations[gameState.currentLang]['preset-mixed'];
+                
+                item.innerHTML = `
+                    <div class="preset-info">
+                        <span class="preset-name">${presetName}</span>
+                        <span class="preset-type">${typeLabel}</span>
+                        <span class="preset-count">${preset.items.length} ${translations[gameState.currentLang]['items-count']}</span>
+                    </div>
+                    <button class="load-preset-btn" onclick="loadPreset('${preset.id}')">${translations[gameState.currentLang]['load-preset']}</button>
+                `;
+                
+                presetsGrid.appendChild(item);
+            });
+        }
+
+        function loadPreset(presetId) {
+            const preset = gameState.presets.find(p => p.id === presetId);
+            if (!preset) return;
+            
+            // Set the type based on preset
+            if (preset.type !== 'mixed') {
+                const typeBtn = document.querySelector(`.type-btn[data-type="${preset.type}"]`);
+                if (typeBtn) {
+                    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                    typeBtn.classList.add('active');
+                    gameState.currentType = preset.type;
+                    gameState.selectedItems = [];
+                    gameState.selectedRegions.clear();
+                    gameState.selectedCountries.clear();
+                    populateRegions();
+                    populateItemsList();
+                }
+            }
+            
+            // Map item names to indices
+            const data = gameState.currentType === 'rivers' ? RIVERS_DATA : MOUNTAINS_DATA;
+            const selectedIndices = [];
+            
+            preset.items.forEach(itemName => {
+                // Try to find by Spanish Name first then English
+                const foundIndex = data.findIndex(item => 
+                    item.name === itemName || 
+                    (item.en && item.en.name === itemName)
+                );
+                if (foundIndex !== -1) {
+                    selectedIndices.push(foundIndex);
+                }
+            });
+            
+            gameState.selectedItems = selectedIndices;
+            
+            // Set configuration from preset
+            gameState.studyTime = preset.studyTime || CONSTANTS.DEFAULT_STUDY_TIME;
+            gameState.answerTime = preset.answerTime || CONSTANTS.DEFAULT_ANSWER_TIME;
+            gameState.questionsCount = preset.questionsCount || 'all';
+            
+            // Update UI configuration
+            document.getElementById('study-time').value = gameState.studyTime;
+            document.getElementById('answer-time').value = gameState.answerTime;
+            document.getElementById('questions-count').value = gameState.questionsCount;
+            
+            // Update items list selection
+            populateItemsList();
+            
+            // Scroll to setup section
+            document.getElementById('setup-section').scrollIntoView({ behavior: 'smooth' });
         }
 
         function setupEventListeners() {

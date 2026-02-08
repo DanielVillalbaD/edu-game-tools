@@ -1,0 +1,139 @@
+[
+    {
+        "id": "rios_espana_principales",
+        "name": {
+            "es": "Ríos Principales de España",
+            "en": "Main Rivers of Spain"
+        },
+        "type": "rivers",
+        "items": [
+            "Tajo",
+            "Ebro",
+            "Duero",
+            "Guadiana",
+            "Guadalquivir",
+            "Júcar",
+            "Segura",
+            "Miño"
+        ],
+        "studyTime": 120,
+        "answerTime": 15,
+        "questionsCount": "all"
+    },
+    {
+        "id": "rios_europa_principales",
+        "name": {
+            "es": "Ríos Principales de Europa",
+            "en": "Main Rivers of Europe"
+        },
+        "type": "rivers",
+        "items": [
+            "Volga",
+            "Danubio",
+            "Ural",
+            "Dniéper",
+            "Don",
+            "Rin",
+            "Elba",
+            "Támesis",
+            "Loira"
+        ],
+        "studyTime": 180,
+        "answerTime": 15,
+        "questionsCount": "all"
+    },
+    {
+        "id": "rios_mundo_principales",
+        "name": {
+            "es": "Ríos Más Largos del Mundo",
+            "en": "Longest Rivers in the World"
+        },
+        "type": "rivers",
+        "items": [
+            "Amazonas",
+            "Nilo",
+            "Yangtsé",
+            "Misisipi-Misuri",
+            "Yenisei",
+            "Lena",
+            "Congo",
+            "Amur",
+            "Mackenzie",
+            "Níger"
+        ],
+        "studyTime": 300,
+        "answerTime": 20,
+        "questionsCount": "all"
+    },
+    {
+        "id": "cordilleras_espana",
+        "name": {
+            "es": "Cordilleras de España",
+            "en": "Mountain Ranges of Spain"
+        },
+        "type": "mountains",
+        "items": [
+            "Pirineos",
+            "Sistema Central",
+            "Cordillera Cantábrica",
+            "Sistema Ibérico",
+            "Sierra Nevada",
+            "Sistemas Béticos",
+            "Sierra Morena"
+        ],
+        "studyTime": 120,
+        "answerTime": 15,
+        "questionsCount": "all"
+    },
+    {
+        "id": "cordilleras_alpes",
+        "name": {
+            "es": "Alpes y Principales Cordilleras de Europa",
+            "en": "Alps and Main European Mountain Ranges"
+        },
+        "type": "mountains",
+        "items": [
+            "Alpes",
+            "Macizo del Mont Blanc",
+            "Pirineos",
+            "Apeninos",
+            "Caucaso",
+            "Escandinavos",
+            "Urales",
+            "Dolomitas",
+            "Tatras",
+            "Monte Olimpo"
+        ],
+        "studyTime": 180,
+        "answerTime": 15,
+        "questionsCount": "all"
+    },
+    {
+        "id": "montanas_mundo_principales",
+        "name": {
+            "es": "Montañas Más Altas del Mundo",
+            "en": "Highest Mountains in the World"
+        },
+        "type": "mountains",
+        "items": [
+            "Himalaya",
+            "K2",
+            "Kangchenjunga",
+            "Lhotse",
+            "Makalu",
+            "Cho Oyu",
+            "Dhaulagiri",
+            "Manaslu",
+            "Nanga Parbat",
+            "Annapurna",
+            "Monte Elbrus",
+            "Monte Kilimanjaro",
+            "Monte Fuji",
+            "Aconcagua",
+            "Denali"
+        ],
+        "studyTime": 300,
+        "answerTime": 20,
+        "questionsCount": "all"
+    }
+]
